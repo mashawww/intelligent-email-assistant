@@ -35,7 +35,7 @@ The system consists of two interconnected workflows: daily email processing and 
 The primary workflow automates the process of turning incoming emails into a structured daily report.
 
 ```mermaid
-flowchart TD
+flowchart LR
     A["Gmail Inbox"] --> B["Retrieve Emails for Selected Period"]
     B --> C["Preprocess Email Content"]
     C --> D["Local Qwen Classification"]
@@ -58,7 +58,7 @@ flowchart TD
 Classification quality is an ongoing development objective. A separate workflow uses NVIDIA Nemotron to analyse potential classification errors and recommend improvements to the Qwen prompt.
 
 ```mermaid
-flowchart TD
+flowchart LR
     A["Retrieve Daily Emails"] --> B["Local Qwen Classification"]
     B --> C["Identify Potential Misclassifications"]
     C --> D["NVIDIA Nemotron via OpenRouter "]
